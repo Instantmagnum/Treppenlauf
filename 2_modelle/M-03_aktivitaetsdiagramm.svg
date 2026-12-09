@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1290" width="1080" height="1290" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a1a1a"/></marker></defs><rect width="1080" height="1290" fill="#fff"/>
+<text x="30" y="32" font-size="20" font-weight="700">M-03 Aktivitätsdiagramm: Prüfalgorithmus für die Scans eines Läufers (A-06 bis A-09)</text>
+<text x="30" y="52" font-size="12" fill="#555">Treppenlauf 2027 · Team: ______ Namen: ______________________________</text>
+<circle cx="300" cy="70" r="11" fill="#1a1a1a"/>
+<path d="M 300 81 L 300 105" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="170" y="105" width="260" height="40" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="300" y="130" text-anchor="middle" font-size="13.5">Scans nach Zeit ordnen</text>
+<text x="155" y="129" text-anchor="end" font-size="11.5" fill="#777">A-06</text>
+<path d="M 300 145 L 300 160" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="170" y="160" width="260" height="40" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="300" y="185" text-anchor="middle" font-size="13.5">aufstiege := 0; abstiege := 0</text>
+<path d="M 300 200 L 300 215" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="170" y="215" width="260" height="40" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="300" y="240" text-anchor="middle" font-size="13.5">verworfen := 0; vorher := leer</text>
+<path d="M 300 255 L 300 279" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M 300 279 L 322 295 L 300 311 L 278 295 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M 300 311 L 300 344" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M 300 344 L 322 360 L 300 376 L 278 360 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M 278 360 L 50 360 L 50 1175 L 170 1175" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="270" y="354" text-anchor="end" font-size="12" fill="#0b4f8a" font-weight="600">[kein weiterer Scan]</text>
+<path d="M 300 376 L 300 410" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="308" y="392" text-anchor="start" font-size="12" fill="#0b4f8a" font-weight="600">[weiterer Scan vorhanden]</text>
+<rect x="170" y="410" width="260" height="40" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="300" y="435" text-anchor="middle" font-size="13.5">aktuell := nächster Scan</text>
+<path d="M 300 450 L 300 479" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M 300 479 L 322 495 L 300 511 L 278 495 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M 322 495 L 970 495 L 970 1025 L 322 1025" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="332" y="489" text-anchor="start" font-size="12" fill="#0b4f8a" font-weight="600">[vorher leer]</text>
+<path d="M 300 511 L 300 549" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="308" y="527" text-anchor="start" font-size="12" fill="#0b4f8a" font-weight="600">[sonst]</text>
+<path d="M 300 549 L 322 565 L 300 581 L 278 565 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="755" y="543" width="130" height="44" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="820" y="562" text-anchor="middle" font-size="13.5">verworfen :=</text>
+<text x="820" y="578" text-anchor="middle" font-size="13.5">verworfen + 1</text>
+<path d="M 322 565 L 755 565" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="332" y="559" text-anchor="start" font-size="12" fill="#0b4f8a" font-weight="600">[vorher.station = aktuell.station]</text>
+<path d="M 820 587 L 820 985 L 322 985" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="250" y="569" text-anchor="end" font-size="11.5" fill="#777">A-07</text>
+<path d="M 300 581 L 300 615" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="308" y="597" text-anchor="start" font-size="12" fill="#0b4f8a" font-weight="600">[sonst]</text>
+<rect x="170" y="615" width="260" height="40" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="300" y="640" text-anchor="middle" font-size="13.5">dauer := aktuell.zeit − vorher.zeit (in s)</text>
+<path d="M 300 655 L 300 689" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M 300 689 L 322 705 L 300 721 L 278 705 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="585" y="683" width="130" height="44" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="650" y="702" text-anchor="middle" font-size="13.5">verworfen :=</text>
+<text x="650" y="718" text-anchor="middle" font-size="13.5">verworfen + 1</text>
+<path d="M 322 705 L 585 705" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="332" y="699" text-anchor="start" font-size="12" fill="#0b4f8a" font-weight="600">[dauer &lt; 30]</text>
+<path d="M 650 727 L 650 945 L 322 945" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="250" y="709" text-anchor="end" font-size="11.5" fill="#777">A-08</text>
+<path d="M 300 721 L 300 759" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="308" y="737" text-anchor="start" font-size="12" fill="#0b4f8a" font-weight="600">[sonst]</text>
+<path d="M 300 759 L 322 775 L 300 791 L 278 775 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="475" y="753" width="130" height="44" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="540" y="772" text-anchor="middle" font-size="13.5">aufstiege :=</text>
+<text x="540" y="788" text-anchor="middle" font-size="13.5">aufstiege + 1</text>
+<path d="M 322 775 L 475 775" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="332" y="769" text-anchor="start" font-size="12" fill="#0b4f8a" font-weight="600">[vorher = EG]</text>
+<path d="M 540 797 L 540 905 L 322 905" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="250" y="779" text-anchor="end" font-size="11.5" fill="#777">A-09</text>
+<path d="M 300 791 L 300 825" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="308" y="807" text-anchor="start" font-size="12" fill="#0b4f8a" font-weight="600">[sonst]</text>
+<rect x="170" y="825" width="260" height="40" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="300" y="850" text-anchor="middle" font-size="13.5">abstiege := abstiege + 1</text>
+<path d="M 300 865 L 300 889" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M 300 889 L 322 905 L 300 921 L 278 905 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M 300 929 L 322 945 L 300 961 L 278 945 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M 300 969 L 322 985 L 300 1001 L 278 985 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M 300 1009 L 322 1025 L 300 1041 L 278 1025 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M 300 921 L 300 929" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M 300 961 L 300 969" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M 300 1001 L 300 1009" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M 300 1041 L 300 1070" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="170" y="1070" width="260" height="40" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="300" y="1095" text-anchor="middle" font-size="13.5">vorher := aktuell</text>
+<path d="M 430 1090 L 1040 1090 L 1040 295 L 322 295" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="170" y="1155" width="260" height="40" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="300" y="1180" text-anchor="middle" font-size="13.5">punkte := (aufstiege + abstiege) · 5</text>
+<path d="M 300 1195 L 300 1225" fill="none" stroke="#1a1a1a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="300" cy="1240" r="15" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/><circle cx="300" cy="1240" r="8" fill="#1a1a1a"/></svg>
