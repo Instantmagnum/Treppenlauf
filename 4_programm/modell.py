@@ -34,62 +34,58 @@ def startnummer_aus_code(code: str) -> int | None:
 
 
 class Laeufer:
-    """Eine Person, die am Treppenlauf teilnimmt. (A-01, A-03)"""
-
     def __init__(self, startnummer: int, vorname: str, klasse: str, betrieb: str) -> None:
-        # Eure Aufgabe: A-01 | Hilfe: /modellieren/klasse (Attribute, Sichtbarkeit, Konstruktor)
-        # Eure Aufgabe: A-03: Zähler beginnen bei 0
-        pass
+        self.__startnummer = startnummer
+        self.__vorname = vorname
+        self.__klasse = klasse
+        self.__betrieb = betrieb
+        self.__aufstiege = 0      # A-03
+        self.__abstiege = 0
+        self.__verworfen = 0
 
     # Eure Aufgabe: A-01 | lesende Methoden, je Attribut eine
     def get_startnummer(self) -> int:
-        return self.startnummer
+        return self.__startnummer
 
     def get_vorname(self) -> str:
-        return self.vorname
+        return self.__vorname
 
     def get_klasse(self) -> str:
-        return self.klasse
+        return self.__klasse
 
     def get_betrieb(self) -> str:
-        return self.betrieb
+        return self.__betrieb
 
     def get_aufstiege(self) -> int:
-        return self.aufstiege
+        return self.__aufstiege
 
     def get_abstiege(self) -> int:
-        return self.abstiege
+        return self.__abstiege
 
     def get_verworfen(self) -> int:
-        return self.verworfen
+        return self.__verworfen
 
     def code(self) -> str:
         """Liefert den persönlichen Code, z. B. „TL-017-56“.
 
         Eure Aufgabe: A-02 | Hilfe: /datenmanagement/datentypen | Hinweis Python: f"{zahl:03d}" füllt auf drei Stellen mit Nullen auf
         """
-        return f"TL-{self.startnummer:03d}-{pruefteil(self.startnummer):02d}"
+        return f"TL-{self.__startnummer:03d}-{pruefteil(self.__startnummer):02d}"
 
     def buche_aufstieg(self) -> None:
         """Zählt einen gültigen Aufstieg. Eure Aufgabe: A-03, A-09"""
-        self.aufstiege += 1
-        return True
+        self.__aufstiege += 1
 
     def buche_abstieg(self) -> None:
         """Zählt einen gültigen Abstieg. Eure Aufgabe: A-03, A-09"""
-        self.abstiege += 1
-        return True
+        self.__abstiege += 1
 
     def buche_verworfen(self) -> None:
         """Zählt eine verworfene Strecke. Eure Aufgabe: A-03, A-07, A-08"""
-        self.verworfen += 1
-        return True
+        self.__verworfen += 1
 
     def punkte(self) -> int:
-        abstiege = self.get_abstiege()
-        aufstiege = self.get_aufstiege()
-        self.punkte = (abstiege + aufstiege) * 5
-        return self.punkte
+        return (self.__aufstiege + self.__abstiege) * PUNKTE_JE_STRECKE
 
 
 class Sponsor:
