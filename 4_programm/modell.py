@@ -143,7 +143,10 @@ class Spendenlauf:
 
         Eure Aufgabe: A-05 | Hilfe: /modellieren/pseudocode (Suche in einer Liste)
         """
-        pass
+        for laeufer in self.__laeufer:
+            if laeufer.get_startnummer() == startnummer:
+                return laeufer
+        return None
 
     def werte_scans_aus(self, laeufer: Laeufer, scans: list[tuple[str, datetime]]) -> None:
         """Prüfalgorithmus: wertet alle Scans EINES Läufers aus.
