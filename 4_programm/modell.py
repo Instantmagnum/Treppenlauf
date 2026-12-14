@@ -115,8 +115,10 @@ class Spendenlauf:
     """Der Lauf als Ganzes. Er hat Läufer (Aggregation, A-04) und wertet Scans aus (A-06 bis A-09)."""
 
     def __init__(self, titel: str) -> None:
+        self.__titel = titel
+        self.__laeufer = []  # Liste von Laeufer-Objekten
+        self.startnummerliste = []  # Liste der vergebenen Startnummern
         # Eure Aufgabe: A-04 | Hilfe: /modellieren/klasse (Aggregation: Liste von Objekten der Teil-Klasse)
-        pass
 
     def get_titel(self) -> str:
         pass
@@ -129,7 +131,14 @@ class Spendenlauf:
 
         Eure Aufgabe: A-04 | Hilfe: /modellieren/klasse (Aggregation)
         """
-        pass
+
+        startnummer=startnummer+1
+        if startnummer in self.startnummerliste:
+            raise ValueError(f"Startnummer {startnummer} schon vergeben")
+        
+        else:
+            self.startnummerliste.append(startnummer)
+            laeufer.set_startnummer(startnummer)
 
     def finde(self, startnummer: int) -> Laeufer | None:
         """Liefert den Läufer mit dieser Startnummer oder None.
