@@ -87,4 +87,24 @@ def lies_zusagen(pfad: str, startnummern: set[int]) -> tuple[list[dict], int]:
 
     Eure Aufgabe: A-13 | Hilfe: /datenmanagement/datenformate (XML: Element, Attribut, ElementTree)
     """
-    pass
+    tree = ET.parse(pfad)
+    root = tree.getroot()
+    zusagen = []
+    abgelehnt = 0
+    for zusage in root.findall("zusage"):
+        startnummer = int(zusage.get("startnummer", "0"))
+        if startnummer not in startnummern:
+            abgelehnt += 1
+            continue
+        name = zusage.findtext("name", "").strip()
+        betrag_je_10_punkte = euro(zusage.findtext("betrag_je_10_punkte", "0"))
+        hoechstbetrag = euro(zusage.findtext("hoechstbetrag", "0"))
+        zusagen.append(
+            {
+                "name": name,
+                "startnummer": startnummer,
+                "betrag_je_10_punkte": betrag_je_10_punkte,
+                "hoechstbetrag": hoechstbetrag,
+            }
+        )
+    return zusagen, abgelehnt
