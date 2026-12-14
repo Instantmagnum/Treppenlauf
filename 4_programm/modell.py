@@ -192,4 +192,4 @@ class Spendenlauf:
 
     def punkte_gesamt(self) -> int:
         """Liefert die Summe der Punkte aller Läufer. Eure Aufgabe: A-16"""
-        pass
+        return sum(laeufer.punkte() for laeufer in self.__laeufer)
