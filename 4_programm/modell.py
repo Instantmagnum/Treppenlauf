@@ -97,13 +97,16 @@ class Sponsor:
 
     def __init__(self, name: str, betrag_je_10_punkte: float, hoechstbetrag: float, laeufer: Laeufer) -> None:
         # Eure Aufgabe: A-10 | Hilfe: /modellieren/klasse (gerichtete Assoziation: Attribut vom Typ der anderen Klasse)
-        pass
+        self.__name = name
+        self.__betrag_je_10_punkte = betrag_je_10_punkte
+        self.__hoechstbetrag = hoechstbetrag
+        self.__laeufer = laeufer
 
     def get_name(self) -> str:
-        pass
+        return self.__name
 
     def get_laeufer(self) -> Laeufer:
-        pass
+        return self.__laeufer
 
     def spende(self) -> float:
         """Liefert die Spende in Euro, auf Cent gerundet.
@@ -112,7 +115,9 @@ class Sponsor:
 
         Eure Aufgabe: A-10 | Hilfe: /modellieren/pseudocode (DIV), Hinweis Python: // teilt ganzzahlig, % liefert den Rest
         """
-        pass
+        punkte = self.__laeufer.punkte()
+        anzahl_10_punkte = punkte // 10
+        return round(min(anzahl_10_punkte * self.__betrag_je_10_punkte, self.__hoechstbetrag), 2)
 
 
 class Spendenlauf:
