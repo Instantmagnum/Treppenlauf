@@ -65,6 +65,9 @@ class Laeufer:
     def get_verworfen(self) -> int:
         return self.__verworfen
 
+    def set_startnummer(self, startnummer: int) -> None:
+        self.__startnummer = startnummer
+
     def code(self) -> str:
         """Liefert den persönlichen Code, z. B. „TL-017-56“.
 
