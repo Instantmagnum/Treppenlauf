@@ -96,7 +96,7 @@ def lies_zusagen(pfad: str, startnummern: set[int]) -> tuple[list[dict], int]:
         if startnummer not in startnummern:
             abgelehnt += 1
             continue
-        name = zusage.findtext("name", "").strip()
+        name = zusage.findtext("sponsor", "").strip()
         betrag_je_10_punkte = euro(zusage.findtext("betrag_je_10_punkte", "0"))
         hoechstbetrag = euro(zusage.findtext("hoechstbetrag", "0"))
         zusagen.append(
