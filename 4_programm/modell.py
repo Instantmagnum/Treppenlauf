@@ -5,6 +5,7 @@ Drei Klassen, keine Vererbung:
     Ein Sponsor kennt genau einen Laeufer: gerichtete Assoziation (A-10).
 """
 from datetime import datetime
+from datetime import timedelta
 
 # Konstanten des Regelwerks. Wer eine Regel ändert, ändert sie hier.
 PUNKTE_JE_STRECKE = 5        # A-09: eine Strecke hoch ODER runter
@@ -159,8 +160,20 @@ class Spendenlauf:
         (eure Blätter aus Phase 1).
         Hilfe: /modellieren/aktivitaet, /modellieren/pseudocode
         """
-        pass
-
+        scans.sort(key=lambda scan: scan[1])  # sortiere nach Zeitstempel
+        counter = 0
+        for station, zeit in scans:
+            counter += 1
+            if station not in STATIONEN:
+                laeufer.buche_verworfen()
+            elif station != station[counter-1] and zeit <= zeit[counter+1]+timedelta(seconds=30):  # ungerade Zahl: Abstieg abgeschlossen
+                if station == STATION_UNTEN:
+                    laeufer.buche_abstieg()
+                else:
+                    laeufer.buche_aufstieg()
+            else:  # gerade Zahl: Aufstieg abgeschlossen
+                laeufer.buche_verworfen()
+            
     def punkte_gesamt(self) -> int:
         """Liefert die Summe der Punkte aller Läufer. Eure Aufgabe: A-16"""
         pass
