@@ -27,16 +27,17 @@ def lies_teilnehmer(pfad: str) -> tuple[list[dict], int]:
         teilnehmer = []
         uebersprungen = 0
         for zeile in reader:
-            startnummer = startnummer_aus_code(zeile["code"])
-            if startnummer is None:
+            text = (zeile["startnummer"] or "").strip()
+            if not text.isdigit():
                 uebersprungen += 1
                 continue
+            startnummer = int(text)
             teilnehmer.append(
                 {
                     "startnummer": startnummer,
-                    "vorname": zeile["vorname"],
-                    "klasse": zeile["klasse"],
-                    "betrieb": zeile["betrieb"],
+                    "vorname": zeile["vorname"].strip(),
+                    "klasse": zeile["klasse"].strip(),
+                    "betrieb": zeile["betrieb"].strip(),
                 }
             )
     return teilnehmer, uebersprungen
@@ -57,8 +58,8 @@ def lies_scans(pfad: str, startnummern: set[int]) -> tuple[list[dict], int]:
     result = []
     abgelehnt = 0
     for scan in scans:
-        startnummer = scan["startnummer"]
-        if startnummer not in startnummern:
+        startnummer = startnummer_aus_code(scan["code"])
+        if startnummer is None or startnummer not in startnummern:
             abgelehnt += 1
             continue
         station = scan["station"]
