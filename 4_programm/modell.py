@@ -135,13 +135,13 @@ class Spendenlauf:
         Eure Aufgabe: A-04 | Hilfe: /modellieren/klasse (Aggregation)
         """
 
-        startnummer=startnummer+1
+        startnummer = laeufer.get_startnummer() + 1
         if startnummer in self.startnummerliste:
             raise ValueError(f"Startnummer {startnummer} schon vergeben")
-        
-        else:
-            self.startnummerliste.append(startnummer)
-            laeufer.set_startnummer(startnummer)
+
+        self.startnummerliste.append(startnummer)
+        laeufer.set_startnummer(startnummer)
+        self.__laeufer.append(laeufer)
 
     def finde(self, startnummer: int) -> Laeufer | None:
         """Liefert den Läufer mit dieser Startnummer oder None.
