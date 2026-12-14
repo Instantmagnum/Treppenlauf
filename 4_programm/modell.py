@@ -124,24 +124,24 @@ class Spendenlauf:
         # Eure Aufgabe: A-04 | Hilfe: /modellieren/klasse (Aggregation: Liste von Objekten der Teil-Klasse)
 
     def get_titel(self) -> str:
-        pass
+        return self.__titel
 
     def get_laeufer(self) -> list[Laeufer]:
-        pass
+        return self.__laeufer
 
     def registriere(self, laeufer: Laeufer) -> None:
         """Nimmt einen Läufer auf. Eine doppelte Startnummer löst einen ValueError aus.
 
         Eure Aufgabe: A-04 | Hilfe: /modellieren/klasse (Aggregation)
         """
-
-        startnummer=startnummer+1
+        startnummer = self.startnummerliste[-1] + 1 if self.startnummerliste else 1
         if startnummer in self.startnummerliste:
             raise ValueError(f"Startnummer {startnummer} schon vergeben")
         
         else:
             self.startnummerliste.append(startnummer)
             laeufer.set_startnummer(startnummer)
+            self.__laeufer.append(laeufer)
 
     def finde(self, startnummer: int) -> Laeufer | None:
         """Liefert den Läufer mit dieser Startnummer oder None.
