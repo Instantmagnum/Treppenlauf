@@ -170,8 +170,10 @@ class Spendenlauf:
                 # erster gültiger Scan: nur Startpunkt, noch keine Strecke
                 letzte_station, letzte_zeit = station, zeit
             elif station == letzte_station:
-                # gleiche Station zweimal hintereinander: keine Strecke
+                # gleiche Station zweimal hintereinander: keine Strecke.
+                # Der spätere Scan gilt für die nächste Strecke weiter (A-07).
                 laeufer.buche_verworfen()
+                letzte_station, letzte_zeit = station, zeit
             elif zeit - letzte_zeit < timedelta(seconds=MINDESTZEIT_S):
                 # zu schnell (nur mit Aufzug möglich)
                 laeufer.buche_verworfen()
