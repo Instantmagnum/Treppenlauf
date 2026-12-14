@@ -37,6 +37,7 @@ class Laeufer:
     """Eine Person, die am Treppenlauf teilnimmt. (A-01, A-03)"""
 
     def __init__(self, startnummer: int, vorname: str, klasse: str, betrieb: str) -> None:
+        self.nummern: set[int] = {startnummer}
         # Eure Aufgabe: A-01 | Hilfe: /modellieren/klasse (Attribute, Sichtbarkeit, Konstruktor)
         # Eure Aufgabe: A-03: Zähler beginnen bei 0
         pass
@@ -68,7 +69,7 @@ class Laeufer:
 
         Eure Aufgabe: A-02 | Hilfe: /datenmanagement/datentypen | Hinweis Python: f"{zahl:03d}" füllt auf drei Stellen mit Nullen auf
         """
-        pass
+        return f"TL-{self.startnummer:03d}-{pruefteil(self.startnummer):02d}"
 
     def buche_aufstieg(self) -> None:
         """Zählt einen gültigen Aufstieg. Eure Aufgabe: A-03, A-09"""
