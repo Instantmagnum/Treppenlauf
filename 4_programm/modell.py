@@ -120,7 +120,6 @@ class Spendenlauf:
     def __init__(self, titel: str) -> None:
         self.__titel = titel
         self.__laeufer = []  # Liste von Laeufer-Objekten
-        self.startnummerliste = []  # Liste der vergebenen Startnummern
         # Eure Aufgabe: A-04 | Hilfe: /modellieren/klasse (Aggregation: Liste von Objekten der Teil-Klasse)
 
     def get_titel(self) -> str:
@@ -134,14 +133,10 @@ class Spendenlauf:
 
         Eure Aufgabe: A-04 | Hilfe: /modellieren/klasse (Aggregation)
         """
-        startnummer = self.startnummerliste[-1] + 1 if self.startnummerliste else 1
-        if startnummer in self.startnummerliste:
-            raise ValueError(f"Startnummer {startnummer} schon vergeben")
-        
-        else:
-            self.startnummerliste.append(startnummer)
-            laeufer.set_startnummer(startnummer)
-            self.__laeufer.append(laeufer)
+        for vorhanden in self.__laeufer:
+            if vorhanden.get_startnummer() == laeufer.get_startnummer():
+                raise ValueError(f"Startnummer {laeufer.get_startnummer()} schon vergeben")
+        self.__laeufer.append(laeufer)
 
     def finde(self, startnummer: int) -> Laeufer | None:
         """Liefert den Läufer mit dieser Startnummer oder None.
