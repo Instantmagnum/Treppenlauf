@@ -22,7 +22,24 @@ def lies_teilnehmer(pfad: str) -> tuple[list[dict], int]:
 
     Eure Aufgabe: A-11 | Hilfe: /datenmanagement/datenformate (CSV, csv.DictReader), /datenmanagement/datentypen
     """
-    pass
+    with open(pfad, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f, delimiter=";")
+        teilnehmer = []
+        uebersprungen = 0
+        for zeile in reader:
+            startnummer = startnummer_aus_code(zeile["code"])
+            if startnummer is None:
+                uebersprungen += 1
+                continue
+            teilnehmer.append(
+                {
+                    "startnummer": startnummer,
+                    "vorname": zeile["vorname"],
+                    "klasse": zeile["klasse"],
+                    "betrieb": zeile["betrieb"],
+                }
+            )
+    return teilnehmer, uebersprungen
 
 
 def lies_scans(pfad: str, startnummern: set[int]) -> tuple[list[dict], int]:
@@ -35,7 +52,22 @@ def lies_scans(pfad: str, startnummern: set[int]) -> tuple[list[dict], int]:
 
     Eure Aufgabe: A-12 | Hilfe: /datenmanagement/datenformate (JSON, json.load), /datenmanagement/datentypen (Datum und Zeit)
     """
-    pass
+    with open(pfad, encoding="utf-8") as f:
+        scans = json.load(f)
+    result = []
+    abgelehnt = 0
+    for scan in scans:
+        startnummer = scan["startnummer"]
+        if startnummer not in startnummern:
+            abgelehnt += 1
+            continue
+        station = scan["station"]
+        if station not in STATIONEN:
+            abgelehnt += 1
+            continue
+        zeit = datetime.fromisoformat(scan["zeit"])
+        result.append({"startnummer": startnummer, "station": station, "zeit": zeit})
+    return result, abgelehnt
 
 
 def euro(text: str) -> float:
@@ -43,7 +75,7 @@ def euro(text: str) -> float:
 
     Eure Aufgabe: A-13 | Hilfe: /datenmanagement/datentypen (Dezimalkomma)
     """
-    pass
+    return float(text.replace(",", "."))
 
 
 def lies_zusagen(pfad: str, startnummern: set[int]) -> tuple[list[dict], int]:
