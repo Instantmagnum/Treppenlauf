@@ -43,25 +43,25 @@ class Laeufer:
 
     # Eure Aufgabe: A-01 | lesende Methoden, je Attribut eine
     def get_startnummer(self) -> int:
-        pass
+        return self.startnummer
 
     def get_vorname(self) -> str:
-        pass
+        return self.vorname
 
     def get_klasse(self) -> str:
-        pass
+        return self.klasse
 
     def get_betrieb(self) -> str:
-        pass
+        return self.betrieb
 
     def get_aufstiege(self) -> int:
-        pass
+        return self.aufstiege
 
     def get_abstiege(self) -> int:
-        pass
+        return self.abstiege
 
     def get_verworfen(self) -> int:
-        pass
+        return self.verworfen
 
     def code(self) -> str:
         """Liefert den persönlichen Code, z. B. „TL-017-56“.
