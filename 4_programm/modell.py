@@ -19,18 +19,18 @@ def pruefteil(startnummer: int) -> int:
 
     Eure Aufgabe: A-02 | Hilfe: /modellieren/pseudocode (MOD)
     """
+    return (startnummer * 37 + 2027) % 100
     pass
 
 
 def startnummer_aus_code(code: str) -> int | None:
-    """Liefert die Startnummer, wenn der Code gültig ist, sonst None.
-
-    Gültig ist „TL-<dreistellige Startnummer>-<zweistelliger Prüfteil>“,
-    und der Prüfteil muss zur Startnummer passen.
-
-    Eure Aufgabe: A-02, A-12 | Hilfe: /datenmanagement/datenformate (Text zerlegen), /datenmanagement/datentypen
-    """
-    pass
+    teile = code.split("-")
+    if len(teile) != 3 or teile[0] != "TL" or len(teile[1]) != 3 or len(teile[2]) != 2:
+        return None
+    if not (teile[1].isdigit() and teile[2].isdigit()):
+        return None
+    nr = int(teile[1])
+    return nr if int(teile[2]) == pruefteil(nr) else None
 
 
 class Laeufer:
