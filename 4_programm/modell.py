@@ -37,7 +37,6 @@ class Laeufer:
     """Eine Person, die am Treppenlauf teilnimmt. (A-01, A-03)"""
 
     def __init__(self, startnummer: int, vorname: str, klasse: str, betrieb: str) -> None:
-        self.nummern: set[int] = {startnummer}
         # Eure Aufgabe: A-01 | Hilfe: /modellieren/klasse (Attribute, Sichtbarkeit, Konstruktor)
         # Eure Aufgabe: A-03: Zähler beginnen bei 0
         pass
@@ -73,22 +72,24 @@ class Laeufer:
 
     def buche_aufstieg(self) -> None:
         """Zählt einen gültigen Aufstieg. Eure Aufgabe: A-03, A-09"""
-        pass
+        self.aufstiege += 1
+        return True
 
     def buche_abstieg(self) -> None:
         """Zählt einen gültigen Abstieg. Eure Aufgabe: A-03, A-09"""
-        pass
+        self.abstiege += 1
+        return True
 
     def buche_verworfen(self) -> None:
         """Zählt eine verworfene Strecke. Eure Aufgabe: A-03, A-07, A-08"""
-        pass
+        self.verworfen += 1
+        return True
 
     def punkte(self) -> int:
-        """Liefert den Punktestand.
-
-        Eure Aufgabe: A-03, A-09 | Hilfe: /modellieren/klasse (Methode mit Rückgabewert)
-        """
-        pass
+        abstiege = self.get_abstiege()
+        aufstiege = self.get_aufstiege()
+        self.punkte = (abstiege + aufstiege) * 5
+        return self.punkte
 
 
 class Sponsor:
