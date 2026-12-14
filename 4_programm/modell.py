@@ -161,19 +161,28 @@ class Spendenlauf:
         Hilfe: /modellieren/aktivitaet, /modellieren/pseudocode
         """
         scans.sort(key=lambda scan: scan[1])  # sortiere nach Zeitstempel
-        counter = 0
+        letzte_station = None  # Startpunkt der aktuellen Strecke
+        letzte_zeit = None
         for station, zeit in scans:
-            counter += 1
             if station not in STATIONEN:
                 laeufer.buche_verworfen()
-            elif station != station[counter-1] and zeit <= zeit[counter+1]+timedelta(seconds=30):  # ungerade Zahl: Abstieg abgeschlossen
-                if station == STATION_UNTEN:
-                    laeufer.buche_abstieg()
-                else:
-                    laeufer.buche_aufstieg()
-            else:  # gerade Zahl: Aufstieg abgeschlossen
+            elif letzte_station is None:
+                # erster gültiger Scan: nur Startpunkt, noch keine Strecke
+                letzte_station, letzte_zeit = station, zeit
+            elif station == letzte_station:
+                # gleiche Station zweimal hintereinander: keine Strecke
                 laeufer.buche_verworfen()
-            
+            elif zeit - letzte_zeit < timedelta(seconds=MINDESTZEIT_S):
+                # zu schnell (nur mit Aufzug möglich)
+                laeufer.buche_verworfen()
+                letzte_station, letzte_zeit = station, zeit
+            else:
+                if station == STATION_UNTEN:  # oben -> unten: Abstieg
+                    laeufer.buche_abstieg()
+                else:                         # unten -> oben: Aufstieg
+                    laeufer.buche_aufstieg()
+                letzte_station, letzte_zeit = station, zeit
+
     def punkte_gesamt(self) -> int:
         """Liefert die Summe der Punkte aller Läufer. Eure Aufgabe: A-16"""
         pass
